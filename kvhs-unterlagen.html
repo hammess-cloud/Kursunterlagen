@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kursunterlagen – Sebastian Hammes</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2e4a;
+      --navy-light: #253d60;
+      --accent: #4a8eca;
+      --accent-light: #d6eaf8;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --text: #1a2e4a;
+      --muted: #6b7e96;
+      --border: #dce6f0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 16px;
+    }
+
+    /* LOGIN */
+    #login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      background: var(--navy);
+    }
+
+    .login-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .login-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .login-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .login-title {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .course-select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      margin-bottom: 14px;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7e96' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+
+    .course-select:focus { border-color: var(--accent); }
+
+    .pw-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .pw-input:focus { border-color: var(--accent); }
+
+    .login-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .login-btn:hover { background: var(--navy-light); }
+
+    .login-error {
+      color: #c0392b;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* MAIN */
+    #main-screen { display: none; }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-logo { font-family: 'DM Serif Display', serif; font-size: 18px; }
+    .header-course { font-size: 13px; color: var(--accent-light); opacity: 0.85; }
+
+    .logout-btn {
+      background: none;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.8);
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .page-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .page-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .file-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .file-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(74,142,202,0.12);
+    }
+
+    .file-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .file-icon svg { width: 22px; height: 22px; }
+    .file-info { flex: 1; min-width: 0; }
+
+    .file-name {
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .download-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .download-btn:hover { background: var(--navy-light); }
+
+    .empty-hint {
+      background: var(--white);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dozent-note {
+      background: var(--accent-light);
+      border: 1.5px solid #aecde8;
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 13px;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 480px) {
+      .login-box { padding: 36px 24px; }
+      header { padding: 0 16px; }
+      .header-logo { font-size: 15px; }
+      .download-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">Sebastian Hammes</div>
+    <div class="login-sub">Kursunterlagen</div>
+    <p class="login-title">Bitte wähle deinen Kurs und gib das Passwort ein.</p>
+
+    <select class="course-select" id="course-select">
+      <option value="">Kurs auswählen ...</option>
+      <optgroup label="Apple-Kurse">
+        <option value="iphone">iPhone für Einsteiger</option>
+        <option value="ipad">iPad sinnvoll nutzen</option>
+        <option value="fotos">Fotos mit dem iPhone</option>
+        <option value="sicher">Sicher unterwegs mit iPhone und iPad</option>
+      </optgroup>
+      <optgroup label="MS Office &amp; Inhouse-Schulungen">
+        <option value="outlook">Inhouse: MS Outlook Anfänger</option>
+        <option value="word_eff">Effektives Arbeiten mit MS Word</option>
+        <option value="word_anf">Inhouse: MS Word Anfänger</option>
+        <option value="powerpoint">Inhouse: MS PowerPoint</option>
+        <option value="bewerbung">Erfolgreich bewerben</option>
+        <option value="office_fit">MS Office – Fit für den Büroalltag</option>
+      </optgroup>
+    </select>
+
+    <input class="pw-input" type="password" id="pw-input" placeholder="Passwort" autocomplete="current-password">
+    <button class="login-btn" onclick="doLogin()">Unterlagen anzeigen</button>
+    <p class="login-error" id="login-error"></p>
+  </div>
+</div>
+
+<!-- HAUPTSEITE -->
+<div id="main-screen">
+  <header>
+    <div>
+      <div class="header-logo">Sebastian Hammes</div>
+      <div class="header-course" id="header-course-name"></div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">Abmelden</button>
+  </header>
+
+  <main>
+    <h1 class="page-title" id="main-title"></h1>
+    <p class="page-desc">Hier findest du alle Unterlagen zu deinem Kurs. Klicke auf "Herunterladen", um eine Datei zu speichern.</p>
+    <div id="files-container"></div>
+    <div class="dozent-note">
+      <strong>Hinweis für den Dozenten:</strong> Dateien im Abschnitt "courseData" im Quellcode eintragen. Alle Dateien müssen im selben Ordner wie diese HTML-Datei liegen oder in einem Unterordner. Beispiel: <code>{ name: "Handout", path: "dateien/iphone/lektion1.pdf", type: "PDF" }</code>
+    </div>
+  </main>
+
+  <footer>Sebastian Hammes &middot; KVHS Donnersbergkreis</footer>
+</div>
+
+<script>
+  // -------------------------------------------------------
+  // KURSDATEN – hier Passwörter und Dateien eintragen
+  // -------------------------------------------------------
+  const courseData = {
+    iphone: {
+      name: "iPhone für Einsteiger",
+      password: "iphone2026",
+      files: [
+        // { name: "Handout Lektion 1", path: "dateien/iphone/lektion1.pdf", type: "PDF" },
+      ]
+    },
+    ipad: {
+      name: "iPad sinnvoll nutzen",
+      password: "ipad2026",
+      files: []
+    },
+    fotos: {
+      name: "Fotos mit dem iPhone",
+      password: "fotos2026",
+      files: []
+    },
+    sicher: {
+      name: "Sicher unterwegs mit iPhone und iPad",
+      password: "sicher2026",
+      files: []
+    },
+    outlook: {
+      name: "Inhouse: MS Outlook Anfänger",
+      password: "outlook2026",
+      files: []
+    },
+    word_eff: {
+      name: "Effektives Arbeiten mit MS Word",
+      password: "word2026",
+      files: []
+    },
+    word_anf: {
+      name: "Inhouse: MS Word Anfänger",
+      password: "wordanf2026",
+      files: []
+    },
+    powerpoint: {
+      name: "Inhouse: MS PowerPoint",
+      password: "ppt2026",
+      files: []
+    },
+    bewerbung: {
+      name: "Erfolgreich bewerben",
+      password: "bewerbung2026",
+      files: []
+    },
+    office_fit: {
+      name: "MS Office – Fit für den Büroalltag",
+      password: "office2026",
+      files: []
+    }
+  };
+  // -------------------------------------------------------
+
+  let activeCourse = null;
+
+  function doLogin() {
+    const sel = document.getElementById('course-select').value;
+    const pw = document.getElementById('pw-input').value.trim();
+    const err = document.getElementById('login-error');
+
+    if (!sel || !courseData[sel]) {
+      err.style.display = 'block';
+      err.textContent = 'Bitte einen Kurs auswählen.';
+      return;
+    }
+    if (pw !== courseData[sel].password) {
+      err.style.display = 'block';
+      err.textContent = 'Das Passwort stimmt nicht. Bitte nochmal versuchen.';
+      return;
+    }
+
+    activeCourse = sel;
+    err.style.display = 'none';
+    renderMain();
+  }
+
+  document.getElementById('pw-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  function renderMain() {
+    const course = courseData[activeCourse];
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('main-screen').style.display = 'block';
+    document.getElementById('header-course-name').textContent = course.name;
+    document.getElementById('main-title').textContent = course.name;
+
+    const container = document.getElementById('files-container');
+
+    if (course.files.length === 0) {
+      container.innerHTML = `
+        <p class="section-label">Unterlagen</p>
+        <div class="file-list">
+          <div class="empty-hint">Noch keine Unterlagen vorhanden. Schau kurz vor dem Kurs nochmal vorbei.</div>
+        </div>
+      `;
+      return;
+    }
+
+    let html = `<p class="section-label">Unterlagen (${course.files.length})</p><div class="file-list">`;
+    course.files.forEach(function(file) {
+      html += `
+        <div class="file-card">
+          <div class="file-icon">${fileIcon()}</div>
+          <div class="file-info">
+            <div class="file-name">${file.name}</div>
+            <div class="file-meta">${file.type || 'Datei'}</div>
+          </div>
+          <a class="download-btn" href="${file.path}" download>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Herunterladen</span>
+          </a>
+        </div>`;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  function fileIcon() {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="#4a8eca" stroke-width="1.8">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="9" y1="13" x2="15" y2="13"/>
+      <line x1="9" y1="17" x2="12" y2="17"/>
+    </svg>`;
+  }
+
+  function doLogout() {
+    activeCourse = null;
+    document.getElementById('pw-input').value = '';
+    document.getElementById('course-select').value = '';
+    document.getElementById('main-screen').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+  }
+</script>
+</body>
+</html>
